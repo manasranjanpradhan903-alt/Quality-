@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b2d59">
+<meta name="description" content="Laser Cutting QC Pro - Sheet Metal Quality Management">
+<link rel="manifest" href="manifest.json">
+<title>Laser Cutting QC Pro</title>
+<style>
+:root{--navy:#092b55;--blue:#1769e0;--pale:#f2f6fc;--ink:#14243a;--muted:#64748b;--line:#dce6f3;--green:#16a34a;--red:#dc2626;--amber:#d97706}
+*{box-sizing:border-box}body{margin:0;background:var(--pale);color:var(--ink);font-family:Arial, sans-serif}
+header{background:linear-gradient(135deg,#08264d,#1264c8);color:white;padding:22px 18px 25px;border-radius:0 0 24px 24px}
+.top{display:flex;align-items:center;gap:12px}.logo{width:46px;height:46px;border-radius:14px;background:#fff;color:var(--blue);display:grid;place-items:center;font-size:25px;font-weight:bold}
+h1{font-size:20px;margin:0}header p{margin:5px 0 0;font-size:12px;color:#dbeafe}
+.hero{margin-top:22px;font-size:23px;font-weight:700;line-height:1.25}.hero span{color:#ffd34d}
+main{padding:16px 14px 92px;max-width:760px;margin:auto}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:-2px}
+.stat,.tile,.panel{background:white;border:1px solid var(--line);border-radius:17px;padding:14px;box-shadow:0 3px 12px #16365c0b}
+.stat small{color:var(--muted);font-size:12px}.stat strong{display:block;font-size:25px;margin-top:5px}
+.green{color:var(--green)}.red{color:var(--red)}.orange{color:var(--amber)}
+.section-title{font-size:16px;font-weight:700;margin:22px 2px 11px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tile{min-height:108px;text-align:left;color:var(--ink);font-size:14px;font-weight:700;cursor:pointer}
+.tile .ico{font-size:25px;display:block;margin-bottom:9px}.tile small{display:block;font-size:11px;color:var(--muted);font-weight:400;margin-top:5px}
+.panel{margin-top:14px}.panel h2{font-size:17px;margin:0 0 12px}
+label{display:block;font-size:12px;font-weight:700;margin:12px 0 5px;color:#334155}
+input,select,textarea{width:100%;padding:12px;border:1px solid #cbd8e8;border-radius:10px;background:#fff;font-size:15px;color:var(--ink)}
+button.primary{width:100%;border:0;background:var(--blue);color:#fff;border-radius:11px;padding:13px;font-size:15px;font-weight:700;margin-top:14px}
+button.secondary{border:1px solid var(--line);background:#fff;color:var(--navy);padding:10px 12px;border-radius:10px;font-weight:700}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.item{padding:11px 0;border-bottom:1px solid var(--line);font-size:13px}.item:last-child{border:0}
+.pill{display:inline-block;padding:4px 8px;border-radius:20px;font-size:10px;font-weight:700;background:#dcfce7;color:#166534}.pill.bad{background:#fee2e2;color:#991b1b}
+.note{font-size:12px;color:var(--muted);line-height:1.5}
+nav{position:fixed;bottom:0;left:0;right:0;background:var(--navy);display:flex;justify-content:space-around;padding:11px 5px calc(11px + env(safe-area-inset-bottom));color:white}
+nav button{border:0;background:none;color:#dbeafe;font-size:11px;font-weight:700}
+nav button b{display:block;font-size:19px;margin-bottom:3px}
+.hidden{display:none!important}
+@media(min-width:600px){.stats{grid-template-columns:repeat(4,1fr)}.grid{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<header>
+ <div class="top"><div class="logo">QC</div><div><h1>Laser Cutting QC Pro</h1><p>SHEET METAL QUALITY MANAGEMENT</p></div></div>
+ <div class="hero">Cut • Bend • Inspect<br><span>with Confidence</span></div>
+</header>
+<main>
+<section id="home">
+ <div class="stats">
+  <div class="stat"><small>Total Inspections</small><strong id="total">0</strong></div>
+  <div class="stat"><small>Approved</small><strong class="green" id="approved">0</strong></div>
+  <div class="stat"><small>Rejected</small><strong class="red" id="rejected">0</strong></div>
+  <div class="stat"><small>Pending</small><strong class="orange" id="pending">0</strong></div>
+ </div>
+ <div class="section-title">Quality Modules</div>
+ <div class="grid">
+  <button class="tile" onclick="show('inspection')"><span class="ico">🔍</span>QC Inspection<small>Record measurements</small></button>
+  <button class="tile" onclick="show('bending')"><span class="ico">📐</span>Bending Calculator<small>BA / BD / Flat length</small></button>
+  <button class="tile" onclick="show('drawings')"><span class="ico">📄</span>Drawing Register<small>Part & revision details</small></button>
+  <button class="tile" onclick="show('history')"><span class="ico">📋</span>Inspection History<small>Saved on this phone</small></button>
+  <button class="tile" onclick="report()"><span class="ico">💬</span>QC WhatsApp Report<small>Copy / share report</small></button>
+  <button class="tile" onclick="backup()"><span class="ico">☁️</span>Backup & Restore<small>Export records</small></button>
+ </div>
+ <div class="panel"><h2>Storage & Sync</h2><div class="note" id="syncStatus">Offline storage is ready. Records are saved on this phone. Online cloud sync will be connected in a later setup step.</div></div>
+</section>
+
+<section id="inspection" class="hidden">
+ <div class="panel"><h2>New QC Inspection</h2>
+  <label>Customer Name</label><input id="customer" placeholder="e.g. Shakti Hormann">
+  <label>Part Number</label><input id="part" placeholder="Enter part number">
+  <div class="row"><div><label>Material</label><select id="material"><option>MS</option><option>SS304</option><option>Aluminium</option><option>GI</option></select></div><div><label>Thickness (mm)</label><input id="thickness" type="number" step="0.1" placeholder="e.g. 3"></div></div>
+  <div class="row"><div><label>Measured Dimension (mm)</label><input id="measured" type="number" step="0.01" placeholder="e.g. 100"></div><div><label>Required Dimension (mm)</label><input id="required" type="number" step="0.01" placeholder="e.g. 100"></div></div>
+  <label>Inspection Stage</label><select id="stage"><option>Laser Cutting</option><option>Bending</option><option>Final Inspection</option></select>
+  <label>Result</label><select id="result"><option>Approved</option><option>Rejected</option><option>Pending</option></select>
+  <label>Observation / Rejection Reason</label><textarea id="observation" rows="3" placeholder="Enter inspection observation"></textarea>
+  <button class="primary" onclick="saveInspection()">Save Inspection</button>
+  <p class="note">This first version stores records locally on this device. Keep a backup when changing or clearing browser/app data.</p>
+ </div>
+</section>
+
+<section id="bending" class="hidden">
+ <div class="panel"><h2>Bending Development Calculator</h2>
+  <label>Thickness (T) mm</label><input id="t" type="number" step="0.1" value="2">
+  <label>Inside Radius (R) mm</label><input id="r" type="number" step="0.1" value="2">
+  <label>K-Factor</label><input id="k" type="number" step="0.01" value="0.42">
+  <label>Bend Angle (degrees)</label><input id="angle" type="number" value="90">
+  <button class="primary" onclick="calculate()">Calculate Bend Allowance</button>
+  <div class="panel" style="background:#f2f6fc"><div class="note">Bend Allowance (BA)</div><strong id="ba">— mm</strong><div class="note" style="margin-top:8px">Formula: BA = angle × π/180 × (R + K × T). Verify K-factor and tooling with your actual material and machine.</div></div>
+ </div>
+</section>
+
+<section id="drawings" class="hidden">
+ <div class="panel"><h2>Drawing Register</h2>
+  <label>Customer</label><input id="dcustomer" placeholder="Customer name">
+  <label>Part Number</label><input id="dpart" placeholder="Part number">
+  <label>Revision</label><input id="revision" placeholder="e.g. Rev 00">
+  <label>Drawing file (optional)</label><input id="drawingFile" type="file" accept=".pdf,.jpg,.jpeg,.png">
+  <button class="primary" onclick="saveDrawing()">Save Drawing Details</button>
+  <p class="note">This starter stores drawing details only. Large drawing-file storage and DWG preview will be added in a later version.</p>
+ </div>
+</section>
+
+<section id="history" class="hidden">
+ <div class="panel"><h2>Inspection History</h2><div id="records" class="note">No inspection records yet.</div></div>
+</section>
+</main>
+<nav>
+ <button onclick="show('home')"><b>⌂</b>Home</button>
+ <button onclick="show('inspection')"><b>＋</b>New QC</button>
+ <button onclick="show('history')"><b>▤</b>History</button>
+ <button onclick="report()"><b>↗</b>Share</button>
+</nav>
+<script>
+const KEY='lcqcp_inspections_v1', DKEY='lcqcp_drawings_v1';
+function getData(k){try{return JSON.parse(localStorage.getItem(k)||'[]')}catch(e){return []}}
+function setData(k,v){localStorage.setItem(k,JSON.stringify(v))}
+function show(id){document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');if(id==='history')renderHistory();window.scrollTo(0,0)}
+function refresh(){const a=getData(KEY);document.getElementById('total').textContent=a.length;document.getElementById('approved').textContent=a.filter(x=>x.result==='Approved').length;document.getElementById('rejected').textContent=a.filter(x=>x.result==='Rejected').length;document.getElementById('pending').textContent=a.filter(x=>x.result==='Pending').length}
+function saveInspection(){
+ const x={id:Date.now(),date:new Date().toLocaleString(),customer:customer.value.trim(),part:part.value.trim(),material:material.value,thickness:thickness.value,measured:measured.value,required:required.value,stage:stage.value,result:result.value,observation:observation.value.trim()};
+ if(!x.part){alert('Please enter Part Number');return}
+ const a=getData(KEY);a.unshift(x);setData(KEY,a);['customer','part','thickness','measured','required','observation'].forEach(id=>document.getElementById(id).value='');refresh();alert('Inspection saved on this phone');show('history');
+}
+function renderHistory(){const a=getData(KEY),el=document.getElementById('records');if(!a.length){el.textContent='No inspection records yet.';return}el.innerHTML=a.map(x=>`<div class="item"><b>${esc(x.part)}</b> — ${esc(x.customer||'No customer')}<br>${esc(x.stage)} • ${esc(x.date)}<br><span class="pill ${x.result==='Rejected'?'bad':''}">${esc(x.result)}</span><br><span class="note">Measured: ${esc(x.measured||'—')} mm / Required: ${esc(x.required||'—')} mm<br>${esc(x.observation||'No observation')}</span></div>`).join('')}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function calculate(){const T=+t.value,R=+r.value,K=+k.value,A=+angle.value;if(T<=0||R<0||K<0||A<=0||A>180){alert('Enter valid bending values');return}const ba=(Math.PI/180)*A*(R+K*T);document.getElementById('ba').textContent=ba.toFixed(2)+' mm'}
+function saveDrawing(){if(!dpart.value.trim()){alert('Enter Part Number');return}const a=getData(DKEY);a.unshift({customer:dcustomer.value,part:dpart.value,revision:revision.value,date:new Date().toLocaleString()});setData(DKEY,a);alert('Drawing details saved');dcustomer.value=dpart.value=revision.value=''}
+function report(){const a=getData(KEY);if(!a.length){alert('Save an inspection first');return}const x=a[0];const msg=`QUALITY INSPECTION REPORT\nCustomer: ${x.customer}\nPart No: ${x.part}\nMaterial: ${x.material}\nThickness: ${x.thickness} mm\nStage: ${x.stage}\nMeasured: ${x.measured} mm\nRequired: ${x.required} mm\nStatus: ${x.result}\nObservation: ${x.observation}\nDate: ${x.date}`;if(navigator.share){navigator.share({text:msg}).catch(()=>{})}else if(navigator.clipboard){navigator.clipboard.writeText(msg).then(()=>alert('Report copied'))}else{prompt('Copy QC report:',msg)}}
+function backup(){const data={inspections:getData(KEY),drawings:getData(DKEY),created:new Date().toISOString()};const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Laser_QC_Backup.json';a.click();URL.revokeObjectURL(a.href)}
+refresh();
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}))}
+</script>
+</body></html>
